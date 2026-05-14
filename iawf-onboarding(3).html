@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Website Factory — Onboarding Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue:    #000E9C;
+      --navy:    #00185E;
+      --lime:    #C8F950;
+      --bg:      #F8F9FC;
+      --surface: #FFFFFF;
+      --border:  #E4E7F2;
+      --text:    #1A1D3A;
+      --muted:   #7A82AA;
+      --soft:    #F0F2FA;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.65; font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 28px;
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none;
+    }
+    .nav-logo {
+      width: 24px; height: 24px; background: var(--blue); border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo span { color: var(--lime); font-size: 7px; font-weight: 700; font-family: 'DM Mono', monospace; }
+    .nav-links { display: flex; gap: 2px; }
+    .nav-links a {
+      font-size: 12px; color: var(--muted); text-decoration: none;
+      padding: 5px 11px; border-radius: 6px; transition: all .15s;
+    }
+    .nav-links a:hover { background: var(--soft); color: var(--text); }
+
+    /* ─── HERO ────────────────────────────────────── */
+    .hero {
+      background: var(--blue); padding: 72px 28px 68px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle at 1px 1px, rgba(200,249,80,.07) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: var(--lime);
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(200,249,80,.3); background: rgba(200,249,80,.08);
+      color: var(--lime); font-size: 11px; font-family: 'DM Mono', monospace;
+      padding: 3px 11px; border-radius: 20px; margin-bottom: 28px;
+    }
+    .hero-label::before { content: ''; width: 5px; height: 5px; background: var(--lime); border-radius: 50%; }
+    .hero h1 {
+      font-size: clamp(34px, 5.5vw, 56px); font-weight: 300;
+      color: #fff; line-height: 1.08; letter-spacing: -.025em;
+    }
+    .hero h1 strong { display: block; font-weight: 700; color: var(--lime); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,.45); margin-top: 14px; font-weight: 300; max-width: 480px; }
+
+    /* pipeline in hero */
+    .hero-pipe {
+      display: flex; align-items: center; flex-wrap: wrap;
+      margin-top: 44px; row-gap: 8px;
+    }
+    .hp-chip { display: flex; align-items: center; }
+    .hp-box {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 7px; padding: 8px 13px; text-align: center; transition: .2s;
+    }
+    .hp-box:hover { border-color: rgba(200,249,80,.45); background: rgba(200,249,80,.07); }
+    .hp-box.hi { border-color: rgba(200,249,80,.45); background: rgba(200,249,80,.09); }
+    .hp-name { font-size: 10px; font-weight: 600; color: #fff; font-family: 'DM Mono', monospace; white-space: nowrap; }
+    .hp-sub  { font-size: 9px; color: rgba(255,255,255,.3); margin-top: 2px; }
+    .hp-arr  { color: var(--lime); font-size: 11px; padding: 0 5px; flex-shrink: 0; }
+
+    /* ─── SECTIONS ────────────────────────────────── */
+    section { padding: 72px 28px; border-top: 1px solid var(--border); }
+    section:nth-child(even) { background: var(--surface); }
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    .sec-label {
+      font-size: 10px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; font-family: 'DM Mono', monospace;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3.5vw, 34px); font-weight: 700;
+      color: var(--text); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px;
+    }
+    .sec-sub { font-size: 14px; color: var(--muted); font-weight: 300; max-width: 520px; }
+
+    /* ─── AGENDA ──────────────────────────────────── */
+    .agenda { display: flex; flex-direction: column; gap: 3px; margin-top: 36px; }
+    .agenda-row {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 16px 18px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 10px;
+      transition: border-color .18s, transform .18s;
+    }
+    .agenda-row:hover { border-color: var(--blue); transform: translateX(3px); }
+    .a-num {
+      width: 30px; height: 30px; background: var(--blue); border-radius: 7px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: var(--lime); font-family: 'DM Mono', monospace;
+      margin-top: 2px;
+    }
+    .a-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 2px; }
+    .a-desc  { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+    /* ─── PIPELINE ────────────────────────────────── */
+    #pipeline { background: var(--navy); }
+    #pipeline .sec-label { color: rgba(200,249,80,.6); }
+    #pipeline .sec-title { color: #fff; }
+    #pipeline .sec-sub   { color: rgba(255,255,255,.38); }
+
+    .pipe-row {
+      display: flex; align-items: center; flex-wrap: wrap;
+      margin-top: 36px; row-gap: 8px;
+    }
+    .pipe-chip { display: flex; align-items: center; }
+    .pipe-box {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 9px; padding: 11px 14px; text-align: center; min-width: 94px;
+      transition: .2s;
+    }
+    .pipe-box:hover { border-color: rgba(200,249,80,.45); background: rgba(200,249,80,.06); }
+    .pipe-box.hi { border-color: rgba(200,249,80,.5); background: rgba(200,249,80,.08); }
+    .p-name { font-size: 11px; font-weight: 600; color: #fff; font-family: 'DM Mono', monospace; }
+    .p-sub  { font-size: 10px; color: rgba(255,255,255,.3); margin-top: 2px; }
+    .p-arr  { color: var(--lime); font-size: 12px; padding: 0 6px; flex-shrink: 0; }
+
+    .pipe-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .pipe-note {
+      border: 1px solid rgba(200,249,80,.15); border-left: 3px solid var(--lime);
+      background: rgba(255,255,255,.03); border-radius: 9px; padding: 14px 16px;
+    }
+    .pn-title { font-size: 12px; font-weight: 600; color: var(--lime); margin-bottom: 4px; }
+    .pn-body  { font-size: 12px; color: rgba(255,255,255,.4); font-weight: 300; line-height: 1.55; }
+
+    /* ─── SESSIONS ────────────────────────────────── */
+    #sessions { background: var(--bg); }
+    .sessions-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 36px; }
+
+    .session-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; transition: transform .2s, box-shadow .2s;
+    }
+    .session-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,14,156,.07); }
+
+    .sc-top { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+    .sc-session-label {
+      font-size: 10px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; font-family: 'DM Mono', monospace;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .sc-badge-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .sc-pill {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace;
+    }
+    .s1 .sc-pill { background: var(--soft); color: var(--muted); }
+    .s2 .sc-pill { background: #E8EAFF; color: var(--blue); }
+    .s3 .sc-pill { background: var(--lime); color: var(--navy); }
+    .sc-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+    .sc-desc { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+    .sc-body { padding: 16px 20px 20px; }
+
+    /* Exercise block */
+    .exercise {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 14px 14px 12px;
+    }
+    .ex-label {
+      font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      font-family: 'DM Mono', monospace; color: var(--muted); margin-bottom: 10px;
+    }
+    .ex-step {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+    }
+    .ex-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .ex-n {
+      width: 18px; height: 18px; background: var(--blue); border-radius: 4px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: var(--lime); font-family: 'DM Mono', monospace;
+      margin-top: 2px;
+    }
+    .s2 .ex-n { background: var(--blue); }
+    .s3 .ex-n { background: var(--navy); }
+    .ex-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+    .ex-text strong { font-weight: 600; }
+
+    /* Score goal pill */
+    .score-goal {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--lime); color: var(--navy); border-radius: 20px;
+      font-size: 10px; font-weight: 700; padding: 4px 12px;
+      font-family: 'DM Mono', monospace; margin-top: 12px;
+    }
+    .score-goal::before { content: '🎯'; font-size: 11px; }
+
+    /* ─── NEXT STEPS ──────────────────────────────── */
+    #next { background: var(--blue); }
+    #next .sec-label { color: rgba(200,249,80,.6); }
+    #next .sec-title { color: #fff; }
+    #next .sec-sub   { color: rgba(255,255,255,.4); }
+
+    .next-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+    .next-item { display: flex; gap: 14px; align-items: flex-start; }
+    .next-n {
+      width: 26px; height: 26px; background: var(--lime); border-radius: 6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: var(--navy); font-family: 'DM Mono', monospace;
+      margin-top: 1px;
+    }
+    .next-text { font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.5; }
+
+    .next-footer {
+      margin-top: 52px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: 11px; color: rgba(255,255,255,.25); font-family: 'DM Mono', monospace;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .04s; } .d2 { transition-delay: .10s; }
+    .d3 { transition-delay: .16s; } .d4 { transition-delay: .22s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 720px) {
+      .sessions-grid { grid-template-columns: 1fr; }
+      .pipe-notes { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hp-arr, .p-arr { display: none; }
+    }
+    @media (max-width: 860px) {
+      .sessions-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#agenda">
+      <div class="nav-logo"><span>OVH</span></div>
+      AI Website Factory
+    </a>
+    <div class="nav-links">
+      <a href="#agenda">Agenda</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#next">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO (not a nav tab — just the header) -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">OVHcloud · Internal</div>
+    <h1>AI Website Factory<strong>Onboarding Plan</strong></h1>
+    <p class="hero-sub">Forming every team member on their role in the AI content generation pipeline</p>
+
+    <div class="hero-pipe">
+      <div class="hp-chip"><div class="hp-box hi"><div class="hp-name">Brief / URL</div><div class="hp-sub">Input</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">BriefAgent</div><div class="hp-sub">Reads brief</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">SEOEnricher</div><div class="hp-sub">Keywords</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">StructureAgent</div><div class="hp-sub">Components</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">ContentAgent</div><div class="hp-sub">Writes copy</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">Polish</div><div class="hp-sub">Brand tone</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box"><div class="hp-name">SEOAnalyzer</div><div class="hp-sub">Scores SEO</div></div><div class="hp-arr">→</div></div>
+      <div class="hp-chip"><div class="hp-box hi"><div class="hp-name">CMSPublisher</div><div class="hp-sub">Saves to CMS</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="sec-label">Overview</div>
+    <h2 class="sec-title">What this onboarding covers</h2>
+    <p class="sec-sub">3 hands-on sessions. Every participant generates, edits and validates a real page.</p>
+
+    <div class="agenda">
+      <div class="agenda-row reveal d1">
+        <div class="a-num">01</div>
+        <div><div class="a-title">The platform & AI pipeline</div><div class="a-desc">Understanding how Brief → AI Agents → Published Page works end-to-end</div></div>
+      </div>
+      <div class="agenda-row reveal d2">
+        <div class="a-num">02</div>
+        <div><div class="a-title">Skill levels per persona</div><div class="a-desc">3 levels: Generate · Review & Edit · Publish & Own — mapped to each role</div></div>
+      </div>
+      <div class="agenda-row reveal d3">
+        <div class="a-num">03</div>
+        <div><div class="a-title">Hands-on sessions</div><div class="a-desc">Each person generates a page, edits it with ChatAgent, and iterates until reaching the required score</div></div>
+      </div>
+      <div class="agenda-row reveal d4">
+        <div class="a-num">04</div>
+        <div><div class="a-title">Definition of done</div><div class="a-desc">Page score validated, page published autonomously by each participant</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="sec-label">Architecture</div>
+    <h2 class="sec-title">The AI generation pipeline</h2>
+    <p class="sec-sub">Every page goes through this automated chain — users interact at Brief input and post-generation editing</p>
+
+    <div class="pipe-row">
+      <div class="pipe-chip"><div class="pipe-box hi"><div class="p-name">Brief / URL</div><div class="p-sub">Input</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">BriefAgent</div><div class="p-sub">Reads brief</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">SEOEnricher</div><div class="p-sub">Keywords</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">StructureAgent</div><div class="p-sub">Components</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">ContentAgent</div><div class="p-sub">Writes copy</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">Polish</div><div class="p-sub">Brand tone</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box"><div class="p-name">SEOAnalyzer</div><div class="p-sub">Scores SEO</div></div><div class="p-arr">→</div></div>
+      <div class="pipe-chip"><div class="pipe-box hi"><div class="p-name">CMSPublisher</div><div class="p-sub">Saves to CMS</div></div></div>
+    </div>
+
+    <div class="pipe-notes">
+      <div class="pipe-note reveal d1">
+        <div class="pn-title">ChatAgent — Post-generation editing</div>
+        <div class="pn-body">PMMs use natural language to rewrite, adjust tone and swap components via the ChatAgent in Factory UI</div>
+      </div>
+      <div class="pipe-note reveal d2">
+        <div class="pn-title">Human review chain — Always required</div>
+        <div class="pn-body">PMM → SEO → Legal → Webmaster sign-off before any publication. No direct-to-prod without this chain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="wrap">
+    <div class="sec-label">Training</div>
+    <h2 class="sec-title">3 Hands-on sessions</h2>
+    <p class="sec-sub">Everyone generates a real page, edits it and iterates until hitting the required score. No slides — only doing.</p>
+
+    <div class="sessions-grid">
+
+      <!-- SESSION 1 -->
+      <div class="session-card s1 reveal d1">
+        <div class="sc-top">
+          <div class="sc-session-label">Session 1</div>
+          <div class="sc-badge-row">
+            <div class="sc-pill">L1</div>
+            <div class="sc-name">Generate</div>
+          </div>
+          <div class="sc-desc">Write a brief, launch generation, read the output — understand what the AI does and doesn't do.</div>
+        </div>
+        <div class="sc-body">
+          <div class="exercise">
+            <div class="ex-label">Exercise</div>
+            <div class="ex-step">
+              <div class="ex-n">1</div>
+              <div class="ex-text">Open Factory UI and fill in a brief for a Web & Domains product page</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">2</div>
+              <div class="ex-text">Launch generation — observe which agents run and what they produce</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">3</div>
+              <div class="ex-text">Review the output — note what looks good and what needs improvement</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">4</div>
+              <div class="ex-text"><strong>Improve your brief</strong> and re-generate — compare both outputs side by side</div>
+            </div>
+            <div class="score-goal">Target: first page generated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION 2 -->
+      <div class="session-card s2 reveal d2">
+        <div class="sc-top">
+          <div class="sc-session-label">Session 2</div>
+          <div class="sc-badge-row">
+            <div class="sc-pill">L2</div>
+            <div class="sc-name">Review & Edit</div>
+          </div>
+          <div class="sc-desc">Use ChatAgent to refine the page. Edit SEO metadata, fix component issues, and push the score up.</div>
+        </div>
+        <div class="sc-body">
+          <div class="exercise">
+            <div class="ex-label">Exercise</div>
+            <div class="ex-step">
+              <div class="ex-n">1</div>
+              <div class="ex-text">Open the page from Session 1 — read the full SEO audit</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">2</div>
+              <div class="ex-text">Use <strong>ChatAgent</strong> to rewrite at least one section, adjust tone, or swap a component</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">3</div>
+              <div class="ex-text">Fix meta description, H1 and any SEO flags directly in the editor</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">4</div>
+              <div class="ex-text"><strong>Re-run the score check</strong> — iterate until the score reaches the required level</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">5</div>
+              <div class="ex-text">Walk the review chain — mark your approval in the sign-off flow</div>
+            </div>
+            <div class="score-goal">Target: page score validated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION 3 -->
+      <div class="session-card s3 reveal d3">
+        <div class="sc-top">
+          <div class="sc-session-label">Session 3</div>
+          <div class="sc-badge-row">
+            <div class="sc-pill">L3</div>
+            <div class="sc-name">Publish & Own</div>
+          </div>
+          <div class="sc-desc">Full pipeline run — from a fresh brief to a published page. Own every step end-to-end.</div>
+        </div>
+        <div class="sc-body">
+          <div class="exercise">
+            <div class="ex-label">Exercise</div>
+            <div class="ex-step">
+              <div class="ex-n">1</div>
+              <div class="ex-text">Start from scratch — write a new brief for a different product page</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">2</div>
+              <div class="ex-text">Run the full pipeline, edit with ChatAgent, reach the required score independently</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">3</div>
+              <div class="ex-text">Set the URL, configure breadcrumb, verify all locales are complete</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">4</div>
+              <div class="ex-text"><strong>Publish the page</strong> — confirm it's live in the CMS</div>
+            </div>
+            <div class="ex-step">
+              <div class="ex-n">5</div>
+              <div class="ex-text">Document one component used on the page</div>
+            </div>
+            <div class="score-goal">Target: page published autonomously</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="next">
+  <div class="wrap">
+    <div class="sec-label">Launch</div>
+    <h2 class="sec-title">Ready to launch the onboarding.</h2>
+    <p class="sec-sub">4 things to do before Session 1 starts</p>
+
+    <ul class="next-list">
+      <li class="next-item reveal d1">
+        <div class="next-n">1</div>
+        <div class="next-text">Distribute access + Webex invites to all participants</div>
+      </li>
+      <li class="next-item reveal d2">
+        <div class="next-n">2</div>
+        <div class="next-text">Prepare a sample brief per persona — ready to use in Session 1</div>
+      </li>
+      <li class="next-item reveal d3">
+        <div class="next-n">3</div>
+        <div class="next-text">Record a 15-min pipeline overview video to watch before Session 1</div>
+      </li>
+      <li class="next-item reveal d4">
+        <div class="next-n">4</div>
+        <div class="next-text">Schedule the 3 sessions with all personas</div>
+      </li>
+    </ul>
+
+    <div class="next-footer">
+      AI Website Factory · OVHcloud · context.md is the source of truth — always attach it to AI sessions
+    </div>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
